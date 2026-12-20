@@ -37,25 +37,29 @@ else: tempres = 0
 
 # rain resolving, im lazy asf i know
 # 0 keep away umbrella, 1 put away umbrella, 2 keep umbrella, 3 take umbrella
-if rain0 >= 50:
-    if rain1 or rain2 >= 50:
+
+if rain1 >= 50:
+    if rain0>= 50: 
         rainres = 2
-    else: rainres = 1
-
-elif rain_y >= 50:
-    if rain1 >= 50:
-        rainres = 2
-    else: rainres = 0
-    
-else: 
-    if rain1 >= 50:
-        rainres = 3
-    else: rainres = 0 
-
-
-if rain1 >= 60: 
-    if rain0 >= 60 or rain_y >= 60: rainres = 2
     else: rainres = 3
 else: 
-    if rain0 >= 60: rainres = 1
-    elif rain_y >= 60: rainres = 0
+    if rain0>=50:
+        rainres = 1
+    else: rainres = 0
+
+### different, more complicated version
+#if rain0 >= 50:
+#    if rain1 or rain2 >= 50:
+#        rainres = 2
+#    else: rainres = 1
+#
+#elif rain_y >= 50:
+#    if rain1 >= 50:
+#        rainres = 2
+ #   else: rainres = 0
+#
+#else: 
+#    if rain1 >= 50:
+#        rainres = 3
+#    else: rainres = 0 
+###
