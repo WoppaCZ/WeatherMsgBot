@@ -45,3 +45,5 @@ else:
     rainres = 0
 
 fullmsg = msgtemp[tempres] + msgwind[windres] + msgrain[rainres]
+
+requests.post(f"https://ntfy.sh/woppawthr_42a17bc06", data=fullmsg.encode("utf-8"))
