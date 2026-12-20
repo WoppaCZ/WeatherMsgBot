@@ -6,17 +6,17 @@ data = url.json()
 
 wind1 = data["daily"]["wind_speed_10m_max"][1]
 
-temp0 = data.daily.temperature_2m_max[0];
-temp1 = data.daily.temperature_2m_max[1]
+temp0 = data["daily"]["temperature_2m_max"][0];
+temp1 = data["daily"]["temperature_2m_max"][1]
 
 tempdiff = temp1-temp0
 
-rain1 = data.daily.precipitation_probability_max[2]
+rain1 = data["daily"]["precipitation_probability_max"][2]
 
 
-msgwind = {"Close to no wind. " , "A little breezy. " , "Windy. ", "Very Windy."}
-msgtemp = {"Colder tommorrow. ", "Approximately same temps tommorow. " , "Hotter tommorow. "}
-msgrain = {"No need for an umbrella." , "Take the umbrella."}
+msgwind = ["Close to no wind. " , "A little breezy. " , "Windy. ", "Very Windy."]
+msgtemp = ["Colder tommorrow. ", "Approximately same temps tommorow. " , "Hotter tommorow. "]
+msgrain = ["No need for an umbrella." , "Take the umbrella."]
 
 #
 
