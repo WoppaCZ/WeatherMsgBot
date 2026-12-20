@@ -9,12 +9,12 @@ temp1 = url.daily.temperature_2m_max[1]
 
 tempdiff = temp1-temp0
 
-rain_y = url.daily.precipitation_probability_max[0]
-rain0 = url.daily.precipitation_probability_max[1]
 rain1 = url.daily.precipitation_probability_max[2]
-rain2 = url.daily.precipitation_probability_max[3]
 
-#
+
+msgwind = {"Close to no wind. " , "A little breezy. " , "Windy. "}
+msgtemp = {"Colder tommorrow. ", "Approximately same temps tommorow. " , "Hotter tommorow. "}
+msgrain = {"No need for an umbrella." , "Take the umbrella."}
 
 #
 
@@ -29,6 +29,7 @@ elif wind1 > 15.0:
 else: windres = 0 # almost no wind?
 
 # temperatures resolving
+# 2 warmer tommorow, 1 same temp, 0 colder tommorow
 if tempdiff >= 5:
     tempres = 2
 elif tempdiff > -5:
@@ -39,27 +40,8 @@ else: tempres = 0
 # 0 keep away umbrella, 1 put away umbrella, 2 keep umbrella, 3 take umbrella
 
 if rain1 >= 50:
-    if rain0>= 50: 
-        rainres = 2
-    else: rainres = 3
+    rainres = 1
 else: 
-    if rain0>=50:
-        rainres = 1
-    else: rainres = 0
+    rainres = 0
 
-### different, more complicated version
-#if rain0 >= 50:
-#    if rain1 or rain2 >= 50:
-#        rainres = 2
-#    else: rainres = 1
-#
-#elif rain_y >= 50:
-#    if rain1 >= 50:
-#        rainres = 2
- #   else: rainres = 0
-#
-#else: 
-#    if rain1 >= 50:
-#        rainres = 3
-#    else: rainres = 0 
-###
+fullmsg = msgtemp[tempres] + msgwind[windres] + msgrain[rainres]
