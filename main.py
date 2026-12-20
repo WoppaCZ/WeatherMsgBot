@@ -1,18 +1,20 @@
 import requests
 
 url = requests.get("https://api.open-meteo.com/v1/forecast?latitude=49.3134&longitude=15.7671&daily=temperature_2m_max,wind_speed_10m_max,precipitation_probability_max&past_days=1&forecast_days=3")
+url.raise_for_status()
+data = url.json()
 
-wind1 = url.daily.wind_speed_10m_max[1]
+wind1 = data["daily"]["wind_speed_10m_max"][1]
 
-temp0 = url.daily.temperature_2m_max[0];
-temp1 = url.daily.temperature_2m_max[1]
+temp0 = data.daily.temperature_2m_max[0];
+temp1 = data.daily.temperature_2m_max[1]
 
 tempdiff = temp1-temp0
 
-rain1 = url.daily.precipitation_probability_max[2]
+rain1 = data.daily.precipitation_probability_max[2]
 
 
-msgwind = {"Close to no wind. " , "A little breezy. " , "Windy. "}
+msgwind = {"Close to no wind. " , "A little breezy. " , "Windy. ", "Very Windy."}
 msgtemp = {"Colder tommorrow. ", "Approximately same temps tommorow. " , "Hotter tommorow. "}
 msgrain = {"No need for an umbrella." , "Take the umbrella."}
 
