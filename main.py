@@ -49,3 +49,5 @@ else:
 fullmsg = msgtemp[tempres] + msgwind[windres] + msgrain[rainres]
 
 requests.post(f"https://ntfy.sh/woppawthr_42a17bc06", data=fullmsg.encode("utf-8"))
+
+#Note: test successful. still have to work on integration with the raspberry pi zero 2, also i have to make a way to execute it at a set time.
