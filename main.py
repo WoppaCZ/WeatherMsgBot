@@ -1,6 +1,10 @@
 import requests
 
-url = requests.get("https://api.open-meteo.com/v1/forecast?latitude=49.3134&longitude=15.7671&daily=temperature_2m_max,wind_speed_10m_max,precipitation_probability_max&past_days=1&forecast_days=3")
+
+#############
+# Weather forecast system
+#############
+url = requests.get("https://api.open-meteo.com/v1/forecast?latitude=49.2149&longitude=15.8817&daily=temperature_2m_max,precipitation_probability_max,wind_speed_10m_max&past_days=1&forecast_days=3")
 url.raise_for_status()
 data = url.json()
 
@@ -51,3 +55,11 @@ fullmsg = msgtemp[tempres] + msgwind[windres] + msgrain[rainres]
 requests.post(f"https://ntfy.sh/woppawthr_42a17bc06", data=fullmsg.encode("utf-8"))
 
 #Note: test successful. still have to work on integration with the raspberry pi zero 2, also i have to make a way to execute it at a set time.
+
+###
+
+###
+
+#############
+# --
+#############
