@@ -43,7 +43,7 @@ elif tempdiff > -5:
 else: tempres = 0
 
 # rain resolving, im lazy asf i know
-# 0 keep away umbrella, 1 put away umbrella, 2 keep umbrella, 3 take umbrella
+# 0 no need for an umbrella, 1 take the umbrella
 
 if rain1 >= 50:
     rainres = 1
